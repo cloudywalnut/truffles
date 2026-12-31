@@ -1,0 +1,148 @@
+/* Pieces used on several pages. */
+
+.dark {
+  background: var(--cocoa);
+  color: #fff;
+}
+.dark.brown {
+  background: var(--brown);
+}
+.dark :is(h1, h2, h3) {
+  color: #fff;
+}
+.dark :focus-visible {
+  outline-color: var(--linen);
+}
+.white {
+  background: var(--white);
+}
+.wrap {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.band {
+  padding-block: clamp(40px, 4.6vw, 64px);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: var(--brown);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.button:hover {
+  background: var(--cocoa);
+}
+.dark .button {
+  background: #fff;
+  color: var(--brown);
+}
+.dark .button:hover {
+  background: var(--sand);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+.dark .text-link {
+  color: #fff;
+}
+.logo-line {
+  fill: none;
+  stroke: currentColor;
+}
+.logo-tag circle {
+  fill: var(--bronze);
+}
+.icon {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.dots {
+  height: 6px;
+  background: radial-gradient(circle, var(--bronze) 2.6px, transparent 3px) 0 50% / 18px 6px round;
+}
+.head > :not(h2) {
+  flex: none;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+}
+.photo img {
+  transition: transform 0.9s var(--out);
+}
+a:hover > .photo img {
+  transform: scale(1.04);
+}
+figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  background: rgb(38 23 13 / 0.84);
+  color: var(--linen);
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 6px 11px;
+}
+.arrows {
+  display: flex;
+  gap: 6px;
+}
+.arrows button {
+  min-width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--bronze);
+  color: var(--brown);
+}
+.arrows button:hover {
+  background: var(--brown);
+  color: var(--linen);
+}
+.page-head {
+  padding-block: clamp(28px, 3.2vw, 44px);
+}
+.page-head p {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #fff;
+}
+.missing {
+  min-height: 46svh;
+}

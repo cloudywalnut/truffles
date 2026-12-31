@@ -1,0 +1,72 @@
+/* Home page: the opening animation. The last part is in components/home/Intro.tsx. */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--cocoa);
+  color: var(--linen);
+  place-items: center;
+}
+html:is([data-intro="on"], [data-intro="closing"]) .intro {
+  display: grid;
+}
+html[data-intro="on"] .hero * {
+  animation-play-state: paused !important;
+}
+html[data-intro="on"] .hero-text::before,
+html[data-intro="on"] .hero-text::after {
+  animation-play-state: paused !important;
+}
+.intro svg {
+  width: min(76vw, 560px);
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.intro .logo-script {
+  animation: script 0.5s cubic-bezier(0.5, 0, 0.2, 1) 0.05s both;
+}
+.intro .logo-capitals path {
+  animation: cap 0.45s var(--out) calc(0.3s + var(--i) * 30ms) both;
+}
+.intro .logo-line {
+  stroke-dasharray: 1;
+  animation: draw 0.7s ease-in-out 0.3s both;
+}
+.intro .logo-tag {
+  animation: tag 0.35s ease-out 0.65s both;
+}
+
+@keyframes script {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+
+@keyframes cap {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tag {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

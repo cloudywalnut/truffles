@@ -1,0 +1,160 @@
+/* About page. */
+
+.about .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+.about h1 {
+  font-size: clamp(30px, 3vw, 39px);
+  margin-bottom: 18px;
+}
+.about p + p {
+  margin-top: 12px;
+}
+.about-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.about-photos .photo:first-child {
+  grid-column: 1 / -1;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 40px;
+  margin-top: 22px;
+}
+.principles .three p {
+  margin-top: 6px;
+  color: var(--sand);
+}
+.flourish {
+  width: clamp(180px, 26vw, 330px);
+  height: auto;
+  overflow: visible;
+}
+.flourish path {
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+.clients > div {
+  border-top: 1px solid var(--bronze);
+  padding-top: 12px;
+}
+.clients h3 {
+  font: 600 15px/1.4 var(--body);
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.clients li {
+  font: 400 19px/1.5 var(--display);
+  color: var(--brown);
+}
+.story-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px clamp(28px, 4vw, 56px);
+}
+.story-intro p + p {
+  margin-top: 10px;
+}
+.story ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 20px;
+  margin-block: 28px 24px;
+}
+.story li h3 {
+  position: relative;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bronze);
+}
+.story li h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brown);
+}
+.story li p {
+  margin-top: 5px;
+}
+.story li > a {
+  display: block;
+}
+.story-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 32px;
+}
+.story-end {
+  font: 400 21px/1.4 var(--display);
+  color: var(--brown);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story li {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .principles .flourish path {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .about .wrap {
+    grid-template-columns: 1fr;
+  }
+  .story ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .principles .flourish {
+    display: none;
+  }
+  .principles .three {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .story ol,
+  .story-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

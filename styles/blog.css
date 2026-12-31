@@ -1,0 +1,138 @@
+/* Blog page and articles. */
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 20px;
+  padding-block: 28px clamp(48px, 5vw, 72px);
+}
+.post {
+  text-decoration: none;
+}
+.post:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.post small {
+  display: block;
+  margin-top: 12px;
+}
+.post h2 {
+  font-size: 21px;
+  margin-block: 2px 6px;
+}
+.post p {
+  font-size: 15px;
+}
+.post:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  background: #fff;
+}
+.post:first-child > div {
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.post:first-child small {
+  margin-top: 0;
+}
+.post:first-child h2 {
+  font-size: clamp(24px, 2.3vw, 31px);
+}
+.post:first-child p {
+  font-size: 16px;
+}
+.article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-block: clamp(24px, 3vw, 40px) clamp(48px, 5vw, 72px);
+}
+.article nav {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.article h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 6px;
+}
+.article .lede {
+  font-size: 19px;
+  margin-block: 14px 20px;
+}
+.article section {
+  margin-top: 24px;
+}
+.article section h2 {
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+.article section p {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 66ch;
+}
+.article .text-link {
+  margin-top: 22px;
+}
+.article aside {
+  position: sticky;
+  top: 88px;
+}
+.article aside > h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+.article li a {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.article li a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.article li h3 {
+  font-size: 17px;
+}
+.article aside > div {
+  margin-top: 14px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.article aside > div h2 {
+  font-size: 21px;
+}
+
+@media (max-width: 960px) {
+  .article {
+    grid-template-columns: 1fr;
+  }
+  .article aside {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .posts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .post:first-child {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .posts,
+  .post:first-child {
+    grid-template-columns: 1fr;
+  }
+}

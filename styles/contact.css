@@ -1,0 +1,78 @@
+/* Contact page. */
+
+.contact .wrap {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+.contact h1 + p {
+  margin-block: 8px 22px;
+}
+.contact aside {
+  background: var(--brown);
+  padding-bottom: 24px;
+}
+.contact aside > :not(.photo) {
+  margin-inline: 22px;
+}
+.contact aside h2 {
+  font-size: 19px;
+  margin-block: 18px 2px;
+}
+.contact aside > a {
+  font-weight: 600;
+  font-size: 20px;
+  text-decoration: none;
+}
+.brief {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.brief label {
+  display: grid;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  align-content: start;
+}
+.brief .wide {
+  grid-column: 1 / -1;
+}
+.brief :is(input, select, textarea) {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid var(--bronze);
+  border-radius: 0;
+}
+.brief textarea {
+  resize: vertical;
+}
+.brief .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 960px) {
+  .contact .wrap {
+    grid-template-columns: 1fr;
+  }
+  .contact aside {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brief {
+    grid-template-columns: 1fr;
+  }
+}
