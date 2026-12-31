@@ -29,7 +29,8 @@ export const greetings = {
 export const whatsappLink = (message: string) =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
 
-// The address of the live site, for link previews and the sitemap. Set NEXT_PUBLIC_SITE_URL when hosting;
-// on Vercel the production address is found automatically.
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000");
+// The address of the live site, for link previews and the sitemap. Netlify and Vercel provide it when they
+// build the site. Anywhere else, or to override it, set NEXT_PUBLIC_SITE_URL.
+const { NEXT_PUBLIC_SITE_URL, NETLIFY, URL: netlifyUrl, VERCEL_PROJECT_PRODUCTION_URL: vercelHost } = process.env;
+export const siteUrl =
+  NEXT_PUBLIC_SITE_URL || (NETLIFY && netlifyUrl) || (vercelHost && `https://${vercelHost}`) || "http://localhost:3000";

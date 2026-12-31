@@ -42,4 +42,4 @@ If something is wrong, such as a missing photo or a link to a hidden project, `n
 
 ## Going live
 
-Set `NEXT_PUBLIC_SITE_URL` to the site's address, for example `https://example.com`, before building. Link previews and the sitemap use it. On Vercel the address is found automatically.
+On Netlify or Vercel, import the GitHub repository and deploy; no settings are needed. The site's address, used by link previews and the sitemap, is found automatically. On other hosting, set `NEXT_PUBLIC_SITE_URL`, for example `https://example.com`, before building.
